@@ -6,7 +6,10 @@
  * /wallpapers folder with tags + custom metadata.
  *
  * Usage:
- *   node scripts/upload-wallpapers.mjs manifest.json
+ *   node scripts/upload-wallpapers.mjs manifest.json [--folder=/wallpapers-staging]
+ *
+ * --folder uploads somewhere the live site doesn't read (it only lists
+ * /wallpapers), for a local preview before publishing.
  *
  * The manifest is a JSON array of entries:
  *   {
@@ -14,22 +17,23 @@
  *     "fileName": "my-wallpaper-2k-wallpaperz.jpg",
  *     "tags": ["nature"],
  *     "title": "Optional pretty title",
- *     "description": "Optional description for SEO"
+ *     "description": "Optional description for SEO",
+ *     "category": "Optional category override (customMetadata.category)"
  *   }
  *
- * Reads ImageKit credentials from .env in the repo root.
+ * Reads ImageKit credentials from .env (or .env.production.local) in the repo root.
  */
 import ImageKit from 'imagekit'
 import sharp from 'sharp'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 
 const DESKTOP = { width: 2560, height: 1440 }
 const MOBILE = { width: 1440, height: 2560 }
-const FOLDER = '/wallpapers'
+const FOLDER = process.argv.find((a) => a.startsWith('--folder='))?.slice('--folder='.length) || '/wallpapers'
 
 function loadEnv() {
-  const envPath = path.join(process.cwd(), '.env')
+  const envPath = ['.env', '.env.production.local'].map((f) => path.join(process.cwd(), f)).find((f) => existsSync(f))
   return Object.fromEntries(
     readFileSync(envPath, 'utf8')
       .split('\n')
@@ -87,7 +91,7 @@ async function processImage(srcPath) {
 }
 
 async function main() {
-  const manifestPath = process.argv[2]
+  const manifestPath = process.argv.slice(2).find((a) => !a.startsWith('--'))
   if (!manifestPath) {
     console.error('Usage: node scripts/upload-wallpapers.mjs <manifest.json>')
     process.exit(1)
@@ -106,10 +110,11 @@ async function main() {
       tags: entry.tags,
       useUniqueFileName: false,
     }
-    if (hasMetadata && (entry.title || entry.description)) {
+    if (hasMetadata && (entry.title || entry.description || entry.category)) {
       options.customMetadata = {}
       if (entry.title) options.customMetadata.title = entry.title
       if (entry.description) options.customMetadata.description = entry.description
+      if (entry.category) options.customMetadata.category = entry.category
     }
 
     const result = await ik.upload(options)

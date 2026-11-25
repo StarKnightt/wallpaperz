@@ -19,6 +19,7 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   people: "Stunning portrait wallpapers featuring celebrities, K-pop idols, and beautiful photography in HD and 4K quality.",
   space: "Explore the cosmos with stunning space wallpapers featuring planets, galaxies, nebulas, and astronomical wonders captured by NASA and space enthusiasts.",
   technology: "Embrace the digital age with tech-themed wallpapers featuring futuristic designs, circuit boards, coding, and technological innovation.",
+  'code-drawn': "Code-drawn art wallpapers: original paintings, ink drawings and panoramas made entirely in JavaScript by Claude Fable 5.2, with no photos or image models. Free in phone and desktop sizes.",
   minimalist: "Keep it simple with minimalist wallpapers featuring clean designs, subtle colors, and elegant simplicity for a clutter-free aesthetic.",
   mobile: "Vertical 9:16 phone wallpapers sized perfectly for your mobile screen. HD and 4K portrait backgrounds for iPhone and Android.",
   '4k': "Experience ultra-high definition with our premium 4K wallpapers delivering crystal-clear detail and stunning visual quality.",

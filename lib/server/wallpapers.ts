@@ -23,15 +23,21 @@ export function toWallpaper(file: any): Wallpaper {
     height: file.height,
     fileSize: file.size,
     tags: file.tags || [],
+    ...(file.customCoordinates ? { focusArea: true } : {}),
   }
 }
+
+// Local preview of a staged upload (scripts/upload-wallpapers.mjs --folder=...):
+// set WALLPAPERS_PREVIEW_FOLDER=wallpapers-staging for a local build only. It is
+// never set in production, so the live site keeps listing /wallpapers alone.
+const PREVIEW_FOLDER = process.env.WALLPAPERS_PREVIEW_FOLDER?.replace(/^\/+|\/+$/g, '')
 
 async function fetchAllWallpapers(): Promise<Wallpaper[]> {
   const files = await imagekitServer.listFiles({ limit: 1000 })
   return (files || [])
     .filter((f: any) => {
       const parts = f.filePath.split('/')
-      return parts.length === 3 && parts[1] === 'wallpapers' && f.fileType === 'image'
+      return parts.length === 3 && (parts[1] === 'wallpapers' || (!!PREVIEW_FOLDER && parts[1] === PREVIEW_FOLDER)) && f.fileType === 'image'
     })
     // Deterministic newest-first order: paginated list pages (/page/N) slice
     // this array, so the order must be identical across builds/revalidations.

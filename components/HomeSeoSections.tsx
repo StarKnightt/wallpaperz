@@ -29,6 +29,7 @@ const categories = [
   { name: "People", slug: "people", description: "Celebrities, idols, and stunning portrait photography" },
   { name: "Space", slug: "space", description: "Planets, galaxies, nebulas, and astronomical wonders" },
   { name: "Technology", slug: "technology", description: "Futuristic designs, circuits, and digital innovation" },
+  { name: "Code-drawn", slug: "code-drawn", description: "Original art drawn entirely in JavaScript" },
   { name: "Minimalist", slug: "minimalist", description: "Clean designs, subtle colors, and elegant simplicity" },
   { name: "Mobile", slug: "mobile", description: "Vertical 9:16 wallpapers sized for your phone screen" },
 ]

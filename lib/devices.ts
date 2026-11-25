@@ -131,13 +131,19 @@ function base(w: Pick<Wallpaper, 'imageUrl'>) {
   return path.startsWith('http') ? path : `${IK}${path}`
 }
 
+// A wallpaper with a focus area set on ImageKit (customCoordinates) is cropped
+// around that area; everything else uses ImageKit's smart crop.
+function focus(w: Pick<Wallpaper, 'focusArea'>) {
+  return w.focusArea ? 'fo-custom' : 'fo-auto'
+}
+
 /** Exact-resolution crop with smart focus, served as a file download. */
 export function deviceDownloadUrl(w: Wallpaper, d: Device): string {
-  return `${base(w)}?tr=w-${d.width},h-${d.height},fo-auto,q-92&ik-attachment=true`
+  return `${base(w)}?tr=w-${d.width},h-${d.height},${focus(w)},q-92&ik-attachment=true`
 }
 
 /** Thumbnail cropped to the device's shape. */
-export function deviceThumbUrl(w: Pick<Wallpaper, 'imageUrl'>, d: Pick<Device, 'width' | 'height'>, width = 360): string {
+export function deviceThumbUrl(w: Pick<Wallpaper, 'imageUrl' | 'focusArea'>, d: Pick<Device, 'width' | 'height'>, width = 360): string {
   const h = Math.round((width * d.height) / d.width)
-  return `${base(w)}?tr=w-${width},h-${h},fo-auto,q-70,f-auto`
+  return `${base(w)}?tr=w-${width},h-${h},${focus(w)},q-70,f-auto`
 }

@@ -1,13 +1,13 @@
 // Auto-tags every wallpaper on ImageKit with dominant color tags
 // (color-blue, color-dark, ...) used by the /color/[slug] SEO pages.
 // Idempotent: re-running replaces previous color-* tags.
-// Usage: node scripts/tag-colors.mjs [--dry-run]
+// Usage: node scripts/tag-colors.mjs [--dry-run] [--folder=wallpapers-staging]
 import ImageKit from 'imagekit'
 import sharp from 'sharp'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 
 const env = Object.fromEntries(
-  readFileSync('.env', 'utf8')
+  readFileSync(existsSync('.env') ? '.env' : '.env.production.local', 'utf8')
     .split('\n')
     .filter(l => l.includes('=') && !l.trim().startsWith('#'))
     .map(l => {
@@ -24,6 +24,7 @@ const ik = new ImageKit({
 
 const ENDPOINT = env.NEXT_PUBLIC_IMAGEKIT_ENDPOINT
 const dryRun = process.argv.includes('--dry-run')
+const FOLDER = (process.argv.find(a => a.startsWith('--folder='))?.slice('--folder='.length) || 'wallpapers').replace(/^\/+|\/+$/g, '')
 
 const DOMINANT_SHARE = 0.2
 const FALLBACK_SHARE = 0.12
@@ -97,7 +98,7 @@ async function analyze(file) {
 const files = await ik.listFiles({ limit: 1000 })
 const wallpapers = files.filter(f => {
   const parts = f.filePath.split('/')
-  return parts.length === 3 && parts[1] === 'wallpapers' && f.fileType === 'image'
+  return parts.length === 3 && parts[1] === FOLDER && f.fileType === 'image'
 })
 console.log(`Analyzing ${wallpapers.length} wallpapers...\n`)
 

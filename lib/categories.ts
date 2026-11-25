@@ -4,6 +4,7 @@
  * the tags actually used in the media library to display categories.
  */
 const TAG_CATEGORY_MAP: Record<string, string> = {
+  'code-drawn': 'Code-drawn',
   abstract: 'Abstract',
   gradient: 'Abstract',
   gradiant: 'Abstract',
