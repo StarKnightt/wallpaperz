@@ -10,6 +10,7 @@ import { imagekitLoader } from '@/lib/imagekit-loader'
 import { wallpaperPath } from '@/lib/wallpaper-url'
 import { toggleFavorite, useIsFavorite } from '@/lib/favorites'
 import { cn } from '@/lib/utils'
+import { BENTO_COLUMNS, packBento, type Cell } from '@/lib/bento'
 
 
 interface Props {
@@ -25,46 +26,54 @@ export default function WallpaperGrid({ wallpapers, onPreview, isLoading = false
     return <LoadingSkeleton />
   }
 
-  const wallpaperCards = wallpapers.map((wallpaper, i) => {
-    const index = i + indexOffset
-    return (
-      <WallpaperCard
-        key={wallpaper.id}
-        wallpaper={wallpaper}
-        index={index}
-        onPreview={onPreview}
-      />
-    )
-  })
+  // Positions for each breakpoint's column count (2 / 3 / 4), packed so no
+  // cell is left empty. Portrait (phone) wallpapers prefer a tall 1x2 cell.
+  const items = wallpapers.map((w, i) => ({ isPortrait: isPortraitWallpaper(w), index: i + indexOffset }))
+  const layouts = BENTO_COLUMNS.map((cols) => packBento(items, cols))
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[200px] lg:auto-rows-[220px] gap-2 sm:gap-3 lg:gap-4" style={{ gridAutoFlow: 'dense' }}>
-      {wallpaperCards}
+    <div className={GRID_CLASS}>
+      {wallpapers.map((wallpaper, i) => (
+        <WallpaperCard
+          key={wallpaper.id}
+          wallpaper={wallpaper}
+          index={i + indexOffset}
+          cells={layouts.map((l) => l[i])}
+          onPreview={onPreview}
+        />
+      ))}
     </div>
   )
 }
 
-function WallpaperCard({ wallpaper, index, onPreview }: { wallpaper: Wallpaper; index: number; onPreview: (wallpaper: Wallpaper) => void }) {
+const GRID_CLASS = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[200px] lg:auto-rows-[220px] gap-2 sm:gap-3 lg:gap-4"
+
+// Each card reads its base / sm / lg position from CSS variables.
+const CELL_CLASS = "[grid-column:var(--gc2)] [grid-row:var(--gr2)] sm:[grid-column:var(--gc3)] sm:[grid-row:var(--gr3)] lg:[grid-column:var(--gc4)] lg:[grid-row:var(--gr4)]"
+
+function isPortraitWallpaper(w: Wallpaper) {
+  return !!(w.width && w.height && w.height > w.width)
+}
+
+function cellStyle(cells: Cell[]): React.CSSProperties {
+  const style: Record<string, string> = {}
+  cells.forEach((c, k) => {
+    const cols = BENTO_COLUMNS[k]
+    style[`--gc${cols}`] = `${c.col} / span ${c.w}`
+    style[`--gr${cols}`] = `${c.row} / span ${c.h}`
+  })
+  return style as React.CSSProperties
+}
+
+function WallpaperCard({ wallpaper, index, cells, onPreview }: { wallpaper: Wallpaper; index: number; cells: Cell[]; onPreview: (wallpaper: Wallpaper) => void }) {
   const isFavorite = useIsFavorite(wallpaper.id)
-
-  // Portrait (phone) wallpapers get a tall 1x2 cell so they aren't cropped
-  // into wide cells; landscape keeps the mixed bento pattern.
-  const isPortrait = !!(wallpaper.width && wallpaper.height && wallpaper.height > wallpaper.width)
-  const isLarge = !isPortrait && index % 8 === 0
-  const isMedium = !isPortrait && index % 6 === 3
-  const isMobileFull = !isPortrait && index % 3 === 0
-
-  const gridClass = isPortrait
-    ? "row-span-2"
-    : `
-    ${isMobileFull ? "col-span-2 sm:col-span-1" : ""} 
-    ${isLarge ? "sm:col-span-2 sm:row-span-2" : ""} 
-    ${isMedium ? "sm:col-span-2 lg:col-span-2" : ""}
-  `.trim()
+  const isPortrait = isPortraitWallpaper(wallpaper)
+  const [base, sm, lg] = cells
 
   return (
     <motion.div
-      className={`relative rounded-xl overflow-hidden group cursor-pointer ${gridClass}`}
+      className={`relative rounded-xl overflow-hidden group cursor-pointer ${CELL_CLASS}`}
+      style={cellStyle(cells)}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.5) }}
@@ -78,14 +87,7 @@ function WallpaperCard({ wallpaper, index, onPreview }: { wallpaper: Wallpaper; 
           alt={`${wallpaper.title} - free ${wallpaper.category.toLowerCase()} HD wallpaper`}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
-          sizes={isPortrait
-            ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            : `
-            (max-width: 640px) ${isMobileFull ? '100vw' : '50vw'},
-            (max-width: 768px) ${isLarge || isMedium ? '66vw' : '33vw'},
-            (max-width: 1024px) ${isLarge || isMedium ? '50vw' : '33vw'},
-            ${isLarge || isMedium ? '50vw' : '25vw'}
-          `}
+          sizes={`(max-width: 640px) ${Math.round((base.w / 2) * 100)}vw, (max-width: 1024px) ${Math.round((sm.w / 3) * 100)}vw, ${Math.round((lg.w / 4) * 100)}vw`}
           loading={index < 6 ? "eager" : "lazy"}
           placeholder="blur"
           blurDataURL={getBlurDataURLClient()}
@@ -146,23 +148,17 @@ function WallpaperCard({ wallpaper, index, onPreview }: { wallpaper: Wallpaper; 
 }
 
 function LoadingSkeleton() {
+  const items = Array.from({ length: 8 }, (_, i) => ({ isPortrait: false, index: i }))
+  const layouts = BENTO_COLUMNS.map((cols) => packBento(items, cols))
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[200px] lg:auto-rows-[220px] gap-2 sm:gap-3 lg:gap-4" style={{ gridAutoFlow: 'dense' }}>
-      {[...Array(8)].map((_, i) => {
-        const isMobileFull = i % 3 === 0
-        const gridClass = `
-          ${isMobileFull ? "col-span-2 sm:col-span-1" : ""} 
-          ${i % 8 === 0 ? "sm:col-span-2 sm:row-span-2" : ""} 
-          ${i % 6 === 3 ? "sm:col-span-2" : ""}
-        `.trim()
-
-        return (
-          <div 
-            key={i} 
-            className={`relative rounded-xl overflow-hidden bg-muted animate-pulse ${gridClass}`}
-          />
-        )
-      })}
+    <div className={GRID_CLASS}>
+      {items.map((_, i) => (
+        <div
+          key={i}
+          className={`relative rounded-xl overflow-hidden bg-muted animate-pulse ${CELL_CLASS}`}
+          style={cellStyle(layouts.map((l) => l[i]))}
+        />
+      ))}
     </div>
   )
 }
