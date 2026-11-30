@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Wallpaper } from "@/types/wallpaper"
 import { Button } from "@/components/ui/button"
-import { Download, Loader2, MonitorSmartphone, Share2, X, ZoomIn } from "lucide-react"
+import { Download, Heart, Loader2, MonitorSmartphone, Share2, X, ZoomIn } from "lucide-react"
 import ScreenPreview from "@/components/ScreenPreview"
 import Image from "next/image"
 import { toast } from "sonner"
@@ -11,6 +11,8 @@ import { getBlurDataURLClient } from "@/lib/blur-placeholder"
 import { imagekitLoader } from "@/lib/imagekit-loader"
 import { getOriginalDownloadUrl } from "@/lib/imagekit"
 import { wallpaperPath } from "@/lib/wallpaper-url"
+import { toggleFavorite, useIsFavorite } from "@/lib/favorites"
+import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface Props {
@@ -22,6 +24,7 @@ export default function WallpaperPageClient({ wallpaper, imageUrl }: Props) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
   const [isMockupOpen, setIsMockupOpen] = useState(false)
   const [isDownloading, setIsDownloading] = useState(false)
+  const isFavorite = useIsFavorite(wallpaper.id)
   const isPortrait = !!(wallpaper.width && wallpaper.height && wallpaper.height > wallpaper.width)
 
   const handleDownload = async () => {
@@ -99,6 +102,22 @@ export default function WallpaperPageClient({ wallpaper, imageUrl }: Props) {
         <Button variant="outline" onClick={handleShare}>
           <Share2 className="h-4 w-4 sm:mr-2" />
           <span className="sr-only sm:not-sr-only">Share</span>
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => toggleFavorite(wallpaper)}
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        >
+          <motion.span
+            className="inline-flex"
+            initial={false}
+            animate={isFavorite ? { scale: [1, 1.3, 1] } : { scale: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <Heart className={cn("h-4 w-4 sm:mr-2", isFavorite && "fill-red-500 text-red-500")} />
+          </motion.span>
+          <span className="sr-only sm:not-sr-only">{isFavorite ? "Saved" : "Save"}</span>
         </Button>
       </div>
 

@@ -4,8 +4,9 @@ import { useTheme } from "next-themes"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Search, Moon, Sun, Menu, X, Github } from "lucide-react"
+import { Search, Moon, Sun, Menu, X, Github, Heart } from "lucide-react"
 import { useSearch } from "@/context/SearchContext"
+import { useFavoritesCount } from "@/lib/favorites"
 import { usePathname, useRouter } from "next/navigation"
 import { FormEvent } from "react"
 import debounce from 'lodash/debounce' 
@@ -26,6 +27,7 @@ export default function Header() {
   const [starCount, setStarCount] = useState<number | null>(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
+  const favoritesCount = useFavoritesCount()
 
   // The Sheet lives in the root layout and survives client navigations, so
   // close it whenever the route changes.
@@ -185,6 +187,19 @@ export default function Header() {
                 spellCheck="false"
               />
             </form>
+
+            <Link
+              href="/favorites"
+              aria-label={favoritesCount > 0 ? `Favorites (${favoritesCount} saved)` : "Favorites"}
+              className="relative flex shrink-0 items-center justify-center w-9 h-9 rounded-full hover:bg-muted transition-colors"
+            >
+              <Heart className="h-5 w-5" />
+              {favoritesCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium leading-none text-primary-foreground">
+                  {favoritesCount > 99 ? "99+" : favoritesCount}
+                </span>
+              )}
+            </Link>
 
             <Button
               variant="ghost"

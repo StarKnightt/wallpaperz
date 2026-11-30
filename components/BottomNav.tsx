@@ -2,13 +2,15 @@
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
-import { Home, Sparkles, Package, Info } from "lucide-react"
+import { Home, Sparkles, Package, Info, Heart } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useBottomAnchorAd } from "@/lib/hooks/useBottomAnchorAd"
+import { useFavoritesCount } from "@/lib/favorites"
 
 export default function BottomNav() {
   const pathname = usePathname()
   const hiddenByAnchorAd = useBottomAnchorAd()
+  const favoritesCount = useFavoritesCount()
   
   const navItems = [
     {
@@ -25,6 +27,11 @@ export default function BottomNav() {
       name: 'Packs',
       href: '/packs',
       icon: Package
+    },
+    {
+      name: 'Favorites',
+      href: '/favorites',
+      icon: Heart
     },
     {
       name: 'About',
@@ -49,14 +56,21 @@ export default function BottomNav() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex flex-col items-center py-2 px-3 min-w-[4rem]",
+                "flex flex-col items-center py-2 px-2 min-w-[3.5rem]",
                 isActive ? "text-primary" : "text-muted-foreground"
               )}
             >
-              <item.icon className={cn(
-                "h-5 w-5 mb-1",
-                isActive ? "text-primary" : "text-muted-foreground"
-              )} />
+              <span className="relative mb-1">
+                <item.icon className={cn(
+                  "h-5 w-5",
+                  isActive ? "text-primary" : "text-muted-foreground"
+                )} />
+                {item.name === 'Favorites' && favoritesCount > 0 && (
+                  <span className="absolute -top-1 -right-2 flex h-3.5 min-w-[0.875rem] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-medium leading-none text-primary-foreground">
+                    {favoritesCount > 99 ? "99+" : favoritesCount}
+                  </span>
+                )}
+              </span>
               <span className="text-xs font-medium">{item.name}</span>
             </Link>
           )
