@@ -78,13 +78,18 @@ export default function WallpaperListingClient({
 
       {visible.length > IN_FEED_AFTER ? (
         <>
-          <WallpaperGrid wallpapers={visible.slice(0, IN_FEED_AFTER)} onPreview={handlePreview} />
-          <AdUnit slot={AD_SLOTS.inContent} className="my-8" />
-          <WallpaperGrid
-            wallpapers={visible.slice(IN_FEED_AFTER)}
-            onPreview={handlePreview}
-            indexOffset={IN_FEED_AFTER}
-          />
+          {/* The flex gap matches the grid gap, so the two halves still read as
+              one grid when the in-feed ad is hidden (display:none takes its
+              my-8 with it, and the grids would otherwise touch). */}
+          <div className="flex flex-col gap-2 sm:gap-3 lg:gap-4">
+            <WallpaperGrid wallpapers={visible.slice(0, IN_FEED_AFTER)} onPreview={handlePreview} />
+            <AdUnit slot={AD_SLOTS.inContent} className="my-8" />
+            <WallpaperGrid
+              wallpapers={visible.slice(IN_FEED_AFTER)}
+              onPreview={handlePreview}
+              indexOffset={IN_FEED_AFTER}
+            />
+          </div>
           <AdUnit slot={AD_SLOTS.bottom} className="mt-10" />
         </>
       ) : visible.length > 0 ? (
