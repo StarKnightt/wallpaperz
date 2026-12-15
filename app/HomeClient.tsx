@@ -293,7 +293,7 @@ export default function HomeClient({ wallpapers, page, totalPages, total, catego
                   </h2>
                   <p className="text-sm text-muted-foreground">
                     {showHero
-                      ? `Browse through our collection of ${total} high-quality wallpapers`
+                      ? `${total} wallpapers, newest first.`
                       : `Newest first. ${total} wallpapers across ${totalPages} pages.`}
                   </p>
                 </>

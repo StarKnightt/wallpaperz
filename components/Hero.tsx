@@ -1,6 +1,6 @@
 "use client"
 import { Button } from "@/components/ui/button"
-import { Search, Sparkles, Download, ImageIcon } from "lucide-react"
+import { Search, ArrowRight, Download, ImageIcon } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState } from 'react'
 import { Input } from "@/components/ui/input"
@@ -176,15 +176,12 @@ export default function Hero({ wallpaperCount }: HeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border bg-background/60 backdrop-blur-md px-3 py-1 text-xs sm:text-sm text-muted-foreground mb-4">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
-              <span>
-                Fresh drops weekly &middot; original AI art
-                <span className="hidden sm:inline"> you won&apos;t find elsewhere</span>
-              </span>
-            </div>
+            <p className="mb-4 text-xs sm:text-sm font-medium text-muted-foreground">
+              New every week
+              <span className="hidden sm:inline"> &middot; original art you won&apos;t find elsewhere</span>
+            </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] text-foreground">
-              Wallpapers Worth Staring At
+              Wallpapers worth staring at
             </h1>
           </motion.div>
 
@@ -278,8 +275,8 @@ export default function Hero({ wallpaperCount }: HeroProps) {
               Full-res downloads, always free
             </span>
             <Link href="/ai-generate" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Sparkles className="h-4 w-4 text-primary" />
-              Generate your own with AI
+              Make your own with AI
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
         </div>
