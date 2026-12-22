@@ -82,9 +82,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'best-wallpaper-size-for-iphone',
     title: 'Best Wallpaper Size for iPhone: Every Model Explained (2026)',
-    metaTitle: 'iPhone Wallpaper Size for Every Model: 18, 17, Air, 16 (2026)',
+    metaTitle: 'iPhone Wallpaper Size Chart + Free Wallpapers to Fit',
     description:
-      'iPhone 18 Pro Max and 17 Pro Max: 1320x2868. iPhone 17 and 18 Pro: 1206x2622. Exact wallpaper resolution and aspect ratio for every iPhone, plus wallpapers pre-cropped to fit.',
+      'iPhone wallpaper sizes in pixels, from the iPhone 11 and SE to the 18 Pro Max. Find your model, then get free wallpapers cropped to fit.',
     date: '2026-08-01',
     cluster: 'Device Guides',
     minutes: 6,
@@ -94,9 +94,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'wallpaper-resolution-guide',
     title: '1080p vs 1440p vs 4K Wallpapers: Which Resolution Do You Actually Need?',
-    metaTitle: '1080p vs 1440p vs 4K Wallpapers - Resolution Guide',
+    metaTitle: 'Wallpaper Resolution Chart: 1080p, 1440p, 4K & Phones',
     description:
-      'What wallpaper resolution to download for your monitor or phone, why 4K images look better even on 1080p screens, and how aspect ratio actually works.',
+      'What size wallpaper to download for desktop, laptop, ultrawide, 4K and phone screens, in pixels. Plus: does 4K look better on 1080p?',
     date: '2026-08-01',
     cluster: 'Device Guides',
     minutes: 8,

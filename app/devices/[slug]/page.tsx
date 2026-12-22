@@ -26,6 +26,11 @@ type Props = { params: Promise<{ slug: string }> }
 
 const BASE_URL = 'https://www.wallpaperz.in'
 
+// Shown a lot in Google but rarely clicked (about 2.5% vs 6-9% for the Galaxy
+// pages, Dec 2026). These lead with the wallpapers instead of the pixel size;
+// the other phones keep the old wording as a comparison.
+const WALLPAPER_FIRST = new Set(['iphone-18-pro-max', 'iphone-17-pro-max', 'iphone-17-pro'])
+
 function heading(d: Device) {
   return d.brand === 'Monitor' ? `${d.width}×${d.height} Wallpapers` : `${d.name} Wallpapers`
 }
@@ -37,10 +42,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const all = await getAllWallpapersDaily()
   const count = wallpapersForDevice(all, d).length
   const size = `${d.width}×${d.height}`
-  const title = d.brand === 'Monitor'
+  const wallpaperFirst = WALLPAPER_FIRST.has(d.slug)
+  const title = wallpaperFirst
+    ? `${d.name} Wallpaper - ${count} Free, Cropped to Fit`
+    : d.brand === 'Monitor'
     ? `${size} Wallpapers - ${count} Free ${d.name.match(/\((.+)\)/)?.[1] ?? ''} Downloads`.replace(/\s+/g, ' ')
     : `${d.name} Wallpapers (${size}) - Free, Exact Fit`
-  const description = d.brand === 'Monitor'
+  const description = wallpaperFirst
+    ? `${count} free ${d.name} wallpapers, already cropped to its ${d.width} x ${d.height} screen. Pick one, download it and set it. No sign-up, no watermark.`
+    : d.brand === 'Monitor'
     ? `${count} free wallpapers cropped to exactly ${d.width} x ${d.height} pixels for ${d.display}. No stretching, no black bars - download and set.`
     : `The ${d.name} wallpaper size is ${d.width} x ${d.height} pixels (${aspectLabel(d.width, d.height)}). Download ${count} free wallpapers cropped to fit its screen exactly.`
   return {
