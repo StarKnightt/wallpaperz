@@ -37,7 +37,7 @@ export default function Page() {
           <tr><td>4K monitor / TV</td><td>3840 x 2160</td><td>3840 x 2160</td></tr>
           <tr><td>MacBook Air / Pro (Retina)</td><td>2560 x 1664 to 3456 x 2234</td><td>2880 x 1800 or larger</td></tr>
           <tr><td>Ultrawide monitor</td><td>3440 x 1440</td><td>3440 x 1440 (21:9 image)</td></tr>
-          <tr><td>Modern phone</td><td>~1080-1320 wide, portrait</td><td>1440 x 2560 portrait or larger</td></tr>
+          <tr><td>Modern phone (not foldable)</td><td>~1080-1440 wide, portrait</td><td>1440 x 3120 portrait or larger</td></tr>
           <tr><td>iPad / tablet</td><td>2048 x 2732 class</td><td>2732 x 2732 or a large 4:3 crop</td></tr>
         </tbody>
       </table>

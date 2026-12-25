@@ -14,11 +14,14 @@ const IPHONE_ROWS: { label: string; size: string; slug?: string }[] = [
   { label: 'iPhone 18 Pro Max / 17 Pro Max / 16 Pro Max', size: '1320 x 2868', slug: 'iphone-18-pro-max' },
   { label: 'iPhone 18 Pro / 17 Pro / 17 / 16 Pro', size: '1206 x 2622', slug: 'iphone-18-pro' },
   { label: 'iPhone Air', size: '1260 x 2736', slug: 'iphone-air' },
+  { label: 'iPhone Duo (foldable), inner screen', size: '1878 x 2670' },
+  { label: 'iPhone Duo (foldable), outer screen', size: '1398 x 2034' },
   { label: 'iPhone 16 Plus / 15 Plus / 15 Pro Max / 14 Pro Max', size: '1290 x 2796', slug: 'iphone-16-plus' },
   { label: 'iPhone 16 / 15 / 15 Pro / 14 Pro', size: '1179 x 2556', slug: 'iphone-16' },
-  { label: 'iPhone 16e / 14 / 13 / 13 Pro / 12 / 12 Pro', size: '1170 x 2532', slug: 'iphone-16e' },
+  { label: 'iPhone 17e / 16e / 14 / 13 / 13 Pro / 12 / 12 Pro', size: '1170 x 2532', slug: 'iphone-16e' },
   { label: 'iPhone 14 Plus / 13 Pro Max / 12 Pro Max', size: '1284 x 2778', slug: 'iphone-13-pro-max' },
   { label: 'iPhone 13 mini / 12 mini', size: '1080 x 2340', slug: 'iphone-13-mini' },
+  { label: 'iPhone 11 Pro Max / XS Max', size: '1242 x 2688' },
   { label: 'iPhone 11 Pro / XS / X', size: '1125 x 2436' },
   { label: 'iPhone 11 / XR', size: '828 x 1792', slug: 'iphone-11' },
   { label: 'iPhone SE (2020 / 2022)', size: '750 x 1334', slug: 'iphone-se' },
@@ -30,8 +33,8 @@ export default function Page() {
       <p>
         Short answer: the <strong>iPhone 18 Pro Max and 17 Pro Max use 1320 x 2868</strong>, the{' '}
         <strong>iPhone 18 Pro, 17 Pro and 17 use 1206 x 2622</strong>, and the iPhone Air uses 1260 x 2736 -
-        all a tall 9:19.5 portrait shape. Use an image at least that large. Every model is in the table
-        below, and each one links to wallpapers already{' '}
+        all a tall 9:19.5 portrait shape. Use an image at least that large. The table below goes back
+        to the iPhone X, and most models link to wallpapers already{' '}
         <Link href="/devices">cropped to that exact size</Link>.
       </p>
       <p>
@@ -54,7 +57,7 @@ export default function Page() {
       </p>
       <ul>
         <li>Use an image <strong>larger</strong> than your screen resolution, in portrait orientation.</li>
-        <li>Prefer a 9:19.5 aspect ratio (the shape of every modern iPhone) so nothing important gets cropped away.</li>
+        <li>Prefer a 9:19.5 aspect ratio (the shape of almost every modern iPhone) so nothing important gets cropped away.</li>
       </ul>
 
       <h2>iPhone wallpaper resolutions by model</h2>
@@ -75,11 +78,19 @@ export default function Page() {
         </tbody>
       </table>
       <p>
+        The rows without a link have no page of their own yet. For the 11 Pro, XS and X, a slightly larger
+        file in the same shape fits: use the <Link href="/devices/iphone-16">iPhone 16 wallpapers</Link>. For the
+        11 Pro Max and XS Max, use the{' '}
+        <Link href="/devices/iphone-13-pro-max">iPhone 13 Pro Max wallpapers</Link>.
+        The iPhone Duo&apos;s screens are much squarer than other iPhones, so a tall wallpaper loses its top
+        and bottom there. Pick an image at least 1878 x 2670.
+      </p>
+      <p>
         Notice how few distinct sizes there are: Apple reuses panels across generations, so an
         iPhone 16 Pro Max wallpaper fits a 17 Pro Max and 18 Pro Max perfectly. Any image at{' '}
-        <strong>1440 x 3120 or larger</strong> covers the entire current lineup, and our{' '}
-        <Link href="/category/mobile">mobile wallpapers</Link> can be downloaded pre-cropped for each
-        model from its <Link href="/devices">device page</Link>.
+        <strong>1440 x 3120 or larger</strong> covers every current iPhone except the foldable Duo, and our{' '}
+        <Link href="/category/mobile">mobile wallpapers</Link> can be downloaded pre-cropped from the{' '}
+        <Link href="/devices">device page</Link> for your model.
       </p>
 
       <h2>How to set it without weird cropping</h2>
