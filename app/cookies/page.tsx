@@ -137,10 +137,6 @@ export default function CookiePolicyPage() {
           you allow it, show personalised ads based on your visits to this and other websites. Some last up to 13
           months.
         </p>
-        <p>
-          Pro and Lifetime members don&apos;t load the AdSense script, so no advertising cookies are set by our site for
-          them once signed in.
-        </p>
         <ul>
           <li>
             {ext("https://policies.google.com/technologies/partner-sites", "How Google uses data from sites that use its services")}

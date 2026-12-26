@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import GenerationDemo from "@/components/ai/GenerationDemo"
 import { PROMPT_EXAMPLES, libraryImage } from "@/components/ai/examples"
-import { FREE_PER_DAY, PLANS } from "@/lib/pricing"
+import { FREE_PER_DAY } from "@/lib/ai-limits"
 
 const EASE = [0.23, 1, 0.32, 1] as const
 
@@ -110,8 +110,8 @@ export default function AiLanding() {
         </Link>
       </section>
 
-      <section className="border-t border-border/70 py-14 sm:py-16" aria-label="Plan details">
-        <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-10">
+      <section className="border-t border-border/70 py-14 sm:py-16" aria-label="Generator details">
+        <dl className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
           <div>
             <dt className="text-sm text-muted-foreground">Output</dt>
             <dd className="mt-1.5 text-base font-medium text-foreground">1344 × 768, 16:9</dd>
@@ -121,16 +121,6 @@ export default function AiLanding() {
             <dt className="text-sm text-muted-foreground">Free</dt>
             <dd className="mt-1.5 text-base font-medium text-foreground">{FREE_PER_DAY} wallpapers a day</dd>
             <dd className="mt-1 text-sm text-muted-foreground">Just sign in. No card needed.</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">Need more</dt>
-            <dd className="mt-1.5 text-base font-medium text-foreground">Credits from ${PLANS.credits_50.priceUsd}</dd>
-            <dd className="mt-1 text-sm text-muted-foreground">
-              Or go Pro for a monthly allowance.{" "}
-              <Link href="/pricing" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
-                See pricing
-              </Link>
-            </dd>
           </div>
         </dl>
       </section>

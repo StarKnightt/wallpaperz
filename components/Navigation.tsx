@@ -21,10 +21,6 @@ export default function Navigation() {
       href: '/packs',
     },
     {
-      name: 'Pricing',
-      href: '/pricing',
-    },
-    {
       name: 'Blog',
       href: '/blog',
     },

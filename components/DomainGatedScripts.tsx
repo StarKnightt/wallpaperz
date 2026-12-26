@@ -7,10 +7,8 @@ import { CONSENT_REGIONS, COUNTRY_COOKIE } from "@/lib/consent"
 import { ADSENSE_ID } from "@/lib/ads"
 
 const CLARITY_ID = "q9tt7wi9dk"
-// Poll for Google's CMP every 500ms for up to 30s (AdSense itself may wait for Clerk).
+// Poll for Google's CMP every 500ms for up to 30s.
 const TCF_WAIT_TRIES = 60
-
-type AdsQueue = unknown[] & { pauseAdRequests?: number }
 
 // Injected by hand rather than via next/script: AdSense warns about the
 // data-nscript attribute next/script adds, and the module beacon's
@@ -52,7 +50,7 @@ function loadClarity() {
 
 // Google's CMP exposes the TCF API once it loads (it's pulled in by the AdSense
 // script). Purpose 1 (store/access information on a device) gates Clarity.
-// No CMP within the wait (Pro member, blocker) means no Clarity.
+// No CMP within the wait (ad blocker, say) means no Clarity.
 function onTcfAnalyticsConsent(onChange: (granted: boolean) => void) {
   let tries = 0
   let timer: ReturnType<typeof setTimeout>
@@ -77,7 +75,7 @@ function onTcfAnalyticsConsent(onChange: (granted: boolean) => void) {
 }
 
 export default function DomainGatedScripts() {
-  const { allowed, adFree, showAds } = useAdGate()
+  const allowed = useAdGate()
 
   useEffect(() => {
     if (!allowed) return
@@ -108,21 +106,13 @@ export default function DomainGatedScripts() {
   }, [allowed])
 
   // AdSense: Auto ads (in-page only) plus the manual units in components/AdUnit.
-  // Waits for Clerk so Pro members never load it.
   useEffect(() => {
-    const w = window as unknown as { adsbygoogle?: AdsQueue }
-    if (adFree) {
-      // Upgraded mid-session after the script already loaded: stop further ad requests.
-      if (w.adsbygoogle) w.adsbygoogle.pauseAdRequests = 1
-      return
-    }
-    if (!showAds) return
-    if (w.adsbygoogle?.pauseAdRequests) w.adsbygoogle.pauseAdRequests = 0
+    if (!allowed) return
     addScript({
       src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`,
       crossorigin: "anonymous",
     })
-  }, [adFree, showAds])
+  }, [allowed])
 
   if (!allowed) return null
 

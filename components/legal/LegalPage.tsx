@@ -1,14 +1,13 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
-export const LEGAL_LAST_UPDATED = "September 29, 2026"
+export const LEGAL_LAST_UPDATED = "December 26, 2026"
 export const CONTACT_EMAIL = "contact@wallpaperz.in"
 
 export const LEGAL_LINKS = [
   { href: "/terms", label: "Terms of Service" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/cookies", label: "Cookie Policy" },
-  { href: "/refund-policy", label: "Refund Policy" },
   { href: "/license", label: "Wallpaper License" },
   { href: "/ai-transparency", label: "AI Transparency" },
   { href: "/terms#copyright", label: "Copyright / DMCA" },

@@ -67,7 +67,7 @@ const CSP_REPORT_ONLY = [
   "media-src 'self' https://ik.imagekit.io",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://*.dodopayments.com https://clerk.wallpaperz.in https://accounts.wallpaperz.in",
+  "form-action 'self' https://clerk.wallpaperz.in https://accounts.wallpaperz.in",
   "frame-ancestors 'self'",
 ].join('; ')
 
@@ -148,6 +148,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/page/1', destination: '/', permanent: true },
+      // Paid plans were removed in December 2026; the generator is free.
+      { source: '/pricing', destination: '/ai-generate', permanent: true },
+      { source: '/refund-policy', destination: '/terms#packs', permanent: true },
       { source: '/category/:slug/page/1', destination: '/category/:slug', permanent: true },
       { source: '/color/:slug/page/1', destination: '/color/:slug', permanent: true },
       // Vanity links. These used to be rewrites, which proxied github.com's

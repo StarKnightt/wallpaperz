@@ -8,12 +8,11 @@ import { AlertCircle, ArrowLeft, ArrowRight, Download, Expand, MonitorSmartphone
 import NoiseField from "@/components/ai/NoiseField"
 import GeneratingSteps from "@/components/ai/GeneratingSteps"
 import UsageBar from "@/components/ai/UsageBar"
-import UpsellCard from "@/components/ai/UpsellCard"
+import LimitCard from "@/components/ai/LimitCard"
 import ScreenPreview from "@/components/ScreenPreview"
 import AiDisclosure from "@/components/legal/AiDisclosure"
-import { useEntitlements } from "@/lib/hooks/useEntitlements"
-import { usePaymentReturn } from "@/lib/hooks/usePaymentReturn"
-import type { LimitCode } from "@/lib/pricing"
+import { useAiUsage } from "@/lib/hooks/useAiUsage"
+import type { LimitCode } from "@/lib/ai-limits"
 import { DEFAULT_NEGATIVE_PROMPT, PROMPT_EXAMPLES, STYLE_PRESETS, libraryImage, type StyleId } from "@/components/ai/examples"
 import { cn } from "@/lib/utils"
 
@@ -38,14 +37,12 @@ export default function Studio() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
   const [isMockupOpen, setIsMockupOpen] = useState(false)
   const [style, setStyle] = useState<StyleId | null>(null)
-  const [limit, setLimit] = useState<{ code: Exclude<LimitCode, "PAID_GLOBAL_LIMIT">; message: string; resetTime: string | null } | null>(null)
-  const { entitlements, setEntitlements, refresh } = useEntitlements(true)
+  const [limit, setLimit] = useState<{ code: LimitCode; message: string; resetTime: string | null } | null>(null)
+  const { usage, setUsage } = useAiUsage()
   const [isMac, setIsMac] = useState(false)
   useEffect(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.userAgent)), [])
   const stageRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
-
-  usePaymentReturn(true, refresh, () => setLimit(null))
 
   // On small screens the canvas sits below the composer; bring it into view once generation starts.
   useEffect(() => {
@@ -83,8 +80,8 @@ export default function Studio() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        if (errorData.entitlements) setEntitlements(errorData.entitlements)
-        if (response.status === 429 && errorData.code && errorData.code !== "PAID_GLOBAL_LIMIT") {
+        if (errorData.usage) setUsage(errorData.usage)
+        if (response.status === 429 && errorData.code) {
           setLimit({ code: errorData.code, message: errorData.message, resetTime: errorData.resetTime ?? null })
           return
         }
@@ -92,7 +89,7 @@ export default function Studio() {
       }
 
       const result = await response.json()
-      if (result.entitlements) setEntitlements(result.entitlements)
+      if (result.usage) setUsage(result.usage)
       setGeneratedImage(result.image)
       setLastPrompt(data.prompt.trim())
     } catch (err) {
@@ -185,13 +182,13 @@ export default function Studio() {
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h1 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">Create a wallpaper</h1>
-        <UsageBar entitlements={entitlements} />
+        <UsageBar usage={usage} />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
         {/* Composer */}
         <div className="order-1 space-y-8 lg:order-none lg:col-span-5 lg:row-start-1">
-          {limit && <UpsellCard code={limit.code} message={limit.message} resetTime={limit.resetTime} onDismiss={() => setLimit(null)} />}
+          {limit && <LimitCard code={limit.code} message={limit.message} resetTime={limit.resetTime} onDismiss={() => setLimit(null)} />}
 
           <form ref={formRef} onSubmit={handleSubmit(onSubmit)} onKeyDown={onComposerKeyDown} className="scroll-mt-24 space-y-6">
             <div>

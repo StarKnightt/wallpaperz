@@ -1,6 +1,4 @@
 import type { D1Like } from '@/lib/server/d1'
-import { cancelSubscription } from '@/lib/server/dodo'
-import { getSubscription } from '@/lib/server/entitlements'
 
 /** Placeholder owner for payment rows of deleted accounts (kept for tax/accounting). */
 export const DELETED_USER_ID = 'deleted_user'
@@ -13,24 +11,13 @@ export interface ClerkEvent {
 export type EraseResult = { handled: boolean; note: string }
 
 /**
- * Erases everything keyed to a deleted Clerk user. Usage logs, credits, plan
- * and the Dodo customer mapping are deleted; payment rows stay for the
- * accounting retention period but lose the user ID, so a later refund or
- * dispute for them still finds the payment and simply has no one to debit.
+ * Erases everything keyed to a deleted Clerk user. The credit, subscription,
+ * customer and payment tables date from the paid plans, which are gone, but
+ * old rows may remain: they are deleted too, except payment rows, which stay
+ * for the accounting retention period without the user ID.
  * Safe to re-run: a redelivered event finds nothing left to change.
  */
 export async function eraseUser(db: D1Like, userId: string): Promise<EraseResult> {
-  // A deleted account can't reach the billing portal, so stop renewals here.
-  // Throws on Dodo 5xx/network errors, so the webhook is retried before any row is gone.
-  const sub = await getSubscription(db, userId)
-  if (
-    sub?.dodo_subscription_id &&
-    sub.plan !== 'lifetime' &&
-    (sub.status === 'active' || sub.status === 'on_hold')
-  ) {
-    await cancelSubscription(sub.dodo_subscription_id)
-  }
-
   const results = await db.batch([
     db.prepare('DELETE FROM ai_generations WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_credits WHERE user_id = ?').bind(userId),

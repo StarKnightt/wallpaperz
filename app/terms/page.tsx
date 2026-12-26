@@ -6,7 +6,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The rules for using Wallpaperz: eligibility, accounts, the wallpaper license, the AI generator and its content policy, payments, refunds, and copyright complaints.",
+    "The rules for using Wallpaperz: eligibility, accounts, the wallpaper license, the AI generator and its content policy, and copyright complaints.",
   alternates: { canonical: "/terms" },
   openGraph: { url: "https://www.wallpaperz.in/terms", title: "Terms of Service | Wallpaperz", images: [DEFAULT_OG_IMAGE] },
 }
@@ -20,9 +20,7 @@ const toc = [
   { id: "acceptable-use", title: "Acceptable use & AI content policy" },
   { id: "enforcement", title: "How we enforce these rules" },
   { id: "ai-outputs", title: "Who owns AI-generated images" },
-  { id: "payments", title: "Plans, payments & subscriptions" },
-  { id: "refunds", title: "Refunds" },
-  { id: "withdrawal", title: "EU/UK right of withdrawal" },
+  { id: "price", title: "Wallpaperz is free" },
   { id: "packs", title: "Digital packs on Gumroad" },
   { id: "third-parties", title: "Ads & third-party services" },
   { id: "copyright", title: "Copyright complaints (DMCA)" },
@@ -38,7 +36,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="The rules for downloading wallpapers, generating AI images and buying plans on Wallpaperz."
+      intro="The rules for downloading wallpapers and generating AI images on Wallpaperz."
       toc={toc}
     >
       <LegalSection id="about" title="1. About these terms">
@@ -50,7 +48,7 @@ export default function TermsPage() {
         </p>
         <p>
           By using Wallpaperz you agree to these Terms of Service, our <Link href="/privacy">Privacy Policy</Link>,{" "}
-          <Link href="/cookies">Cookie Policy</Link>, <Link href="/refund-policy">Refund Policy</Link> and{" "}
+          <Link href="/cookies">Cookie Policy</Link> and{" "}
           <Link href="/license">Wallpaper License</Link>. If you don&apos;t agree, please don&apos;t use the site.
         </p>
       </LegalSection>
@@ -59,11 +57,11 @@ export default function TermsPage() {
         <ul>
           <li>
             <strong>18 or older</strong> (or the age of majority where you live, if higher): you can use everything,
-            including the AI generator and paid plans.
+            including the AI generator.
           </li>
           <li>
             <strong>13 to 17:</strong> you may browse and download wallpapers only with the permission of a parent or
-            legal guardian. You may not use the AI generator or buy anything.
+            legal guardian. You may not use the AI generator or buy wallpaper packs.
           </li>
           <li>
             <strong>Under 13:</strong> Wallpaperz is not for you, and you may not use it. We don&apos;t knowingly collect
@@ -71,26 +69,24 @@ export default function TermsPage() {
           </li>
         </ul>
         <p>
-          By creating an account, using the AI generator or making a purchase, you confirm that you meet these
+          By creating an account, using the AI generator or buying a pack, you confirm that you meet these
           requirements and that you are legally able to enter into this agreement.
         </p>
       </LegalSection>
 
       <LegalSection id="accounts" title="3. Your account">
         <p>
-          You don&apos;t need an account to browse or download wallpapers. You do need one to use the AI generator or
-          buy a plan. Sign-in is handled by our authentication provider, Clerk.
+          You don&apos;t need an account to browse or download wallpapers. You do need one to use the AI generator.
+          Sign-in is handled by our authentication provider, Clerk.
         </p>
         <ul>
           <li>Give accurate information and keep your sign-in details secure.</li>
           <li>One person per account. Don&apos;t share, sell or transfer your account.</li>
-          <li>Don&apos;t create multiple accounts to get extra free generations.</li>
+          <li>Don&apos;t create multiple accounts to get extra generations.</li>
           <li>You are responsible for what happens under your account. Tell us quickly if you think it was misused.</li>
         </ul>
         <p>
-          You can delete your account at any time from your account settings or by emailing <Mail />. Deleting your
-          account ends any remaining credits or plan access without a refund, except where the{" "}
-          <Link href="/refund-policy">Refund Policy</Link> or the law says otherwise.
+          You can delete your account at any time from your account settings or by emailing <Mail />.
         </p>
       </LegalSection>
 
@@ -115,9 +111,9 @@ export default function TermsPage() {
           want to keep.
         </p>
         <ul>
-          <li>Free accounts get 5 generations per day. Paid plans are described in section 9.</li>
+          <li>Each account gets 5 generations per day.</li>
           <li>
-            We may apply daily, monthly and site-wide limits to keep the service fair and affordable. A generation that
+            We may apply daily and site-wide limits to keep the service fair and affordable. A generation that
             fails on our side is not counted.
           </li>
           <li>
@@ -152,7 +148,7 @@ export default function TermsPage() {
         <p>You also must not:</p>
         <ul>
           <li>
-            Try to bypass our prompt filters, safety settings, rate limits or payment checks (for example with
+            Try to bypass our prompt filters, safety settings or rate limits (for example with
             jailbreak prompts, multiple accounts or automated requests).
           </li>
           <li>
@@ -169,7 +165,6 @@ export default function TermsPage() {
         <ul>
           <li>Filter, block or refuse prompts, and our AI provider may also refuse or blur results.</li>
           <li>Remove content, limit features, or suspend or close accounts that break these terms.</li>
-          <li>Cancel access without a refund when the account was closed for a serious or repeated breach.</li>
           <li>Report illegal content to the relevant authorities.</li>
         </ul>
         <p>
@@ -206,92 +201,14 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="payments" title="9. Plans, payments & subscriptions">
+      <LegalSection id="price" title="9. Wallpaperz is free">
         <p>
-          Browsing and downloading wallpapers is free. Paid plans only add AI generations and remove ads. Current
-          prices are shown on the <Link href="/pricing">pricing page</Link>:
-        </p>
-        <ul>
-          <li>
-            <strong>Credit packs:</strong> 50 credits for $3 or 150 credits for $8. One credit = one AI generation.
-            Credits never expire, but they have no cash value and can&apos;t be transferred, sold or exchanged.
-          </li>
-          <li>
-            <strong>Pro:</strong> $5 per month or $40 per year. Includes 300 AI generations per month and no ads.
-            Unused monthly generations don&apos;t roll over.
-          </li>
-          <li>
-            <strong>Lifetime:</strong> $29 once. Pro features for the lifetime of the service, with a fair-use cap of
-            300 AI generations per month. &ldquo;Lifetime&rdquo; means for as long as Wallpaperz operates the AI
-            generator, not the lifetime of the buyer. If we ever shut it down, we will give at least 30 days&apos;
-            notice.
-          </li>
-        </ul>
-        <h3>Billing through Dodo Payments</h3>
-        <p>
-          Payments are processed by{" "}
-          <a href="https://dodopayments.com" target="_blank" rel="noopener noreferrer">
-            Dodo Payments
-          </a>
-          , which acts as our Merchant of Record. That means Dodo Payments is the seller on your invoice and handles
-          billing, sales tax/VAT/GST, invoices and the processing of refunds. Its own terms also apply to your
-          purchase. Prices are in US dollars; applicable taxes are calculated and shown at checkout, and your bank may
-          add currency conversion fees.
-        </p>
-        <h3>Subscriptions</h3>
-        <ul>
-          <li>Pro renews automatically each month or year until you cancel.</li>
-          <li>
-            You can cancel anytime from the billing portal on the pricing page or by emailing us. Cancellation takes
-            effect at the end of the current billing period, and you keep Pro until then.
-          </li>
-          <li>We don&apos;t give refunds for partial billing periods, except as set out in the Refund Policy.</li>
-          <li>
-            If we change the price of a subscription, we&apos;ll tell you in advance and the new price will apply from
-            your next renewal. You can cancel before then.
-          </li>
-          <li>If a payment fails, your plan may be paused or ended until payment succeeds.</li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection id="refunds" title="10. Refunds">
-        <p>In short (the full rules are in the <Link href="/refund-policy">Refund Policy</Link>):</p>
-        <ul>
-          <li>Unused credit packs can be refunded within 7 days of purchase on request.</li>
-          <li>
-            A first-time Pro or Lifetime purchase can be refunded within 7 days if you&apos;ve used fewer than 20 AI
-            generations.
-          </li>
-          <li>Used credits and partial subscription periods are not refundable.</li>
-          <li>
-            Chargebacks or payment fraud may lead to the account being suspended. Please contact us first; we&apos;re
-            happy to help.
-          </li>
-        </ul>
-        <p>
-          To ask for a refund, email <Mail /> from your account email.
+          Browsing, downloading and the AI generator are free. We used to sell AI credits and Pro plans and no longer
+          do. If you ever bought one and have a question about it, email <Mail />.
         </p>
       </LegalSection>
 
-      <LegalSection id="withdrawal" title="11. EU/UK right of withdrawal">
-        <p>
-          If you live in the European Union or the United Kingdom, you normally have a 14-day right to withdraw from an
-          online purchase of digital content or services without giving a reason.
-        </p>
-        <p>
-          Our credits and plans are supplied immediately. When you buy, you expressly ask us to start supplying the
-          digital content right away, and you acknowledge that you <strong>lose your right of withdrawal</strong> once
-          supply has begun, for example once you use your first credit or first Pro/Lifetime generation. Until then,
-          you can withdraw within 14 days of purchase by emailing <Mail />; a clear statement that you want to withdraw
-          is enough.
-        </p>
-        <p>
-          This doesn&apos;t replace our voluntary refund promise: unused credit packs can still be refunded within 7
-          days, and you keep any rights you have under the law if something you bought is faulty or not as described.
-        </p>
-      </LegalSection>
-
-      <LegalSection id="packs" title="12. Digital packs on Gumroad">
+      <LegalSection id="packs" title="10. Digital packs on Gumroad">
         <p>
           Separate premium wallpaper packs are sold on our Gumroad store (
           <a href="https://prasenjitt.gumroad.com" target="_blank" rel="noopener noreferrer">
@@ -299,21 +216,21 @@ export default function TermsPage() {
           </a>
           ). Those purchases are made through Gumroad, under Gumroad&apos;s terms, and come with a personal-use license:
           you can use the wallpapers on your own devices, but you may not share, resell or redistribute the files.
-          Questions about a Gumroad purchase can also be sent to <Mail />.
+          Refunds for packs go through Gumroad. Questions about a Gumroad purchase can also be sent to <Mail />.
         </p>
       </LegalSection>
 
-      <LegalSection id="third-parties" title="13. Ads & third-party services">
+      <LegalSection id="third-parties" title="11. Ads & third-party services">
         <p>
-          Free use of Wallpaperz is supported by ads from Google AdSense. Pro and Lifetime members don&apos;t see
-          ads. The site relies on third-party services (such as Clerk, Dodo Payments, Stability AI, Cloudflare and
+          Free use of Wallpaperz is supported by ads from Google AdSense.
+          The site relies on third-party services (such as Clerk, Stability AI, Cloudflare and
           ImageKit) and may link to other websites. We aren&apos;t responsible for third-party sites, ads or services,
           and your use of them is subject to their own terms. See the <Link href="/privacy#processors">Privacy
           Policy</Link> for the full list.
         </p>
       </LegalSection>
 
-      <LegalSection id="copyright" title="14. Copyright complaints (DMCA)">
+      <LegalSection id="copyright" title="12. Copyright complaints (DMCA)">
         <p>
           We respect creators&apos; rights. If you believe a wallpaper or other content on Wallpaperz infringes your
           copyright or other rights, email <Mail /> with the subject &ldquo;Copyright complaint&rdquo; and include:
@@ -340,7 +257,7 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="disclaimers" title="15. Disclaimers">
+      <LegalSection id="disclaimers" title="13. Disclaimers">
         <p>
           We work hard to keep Wallpaperz running well, but the site, wallpapers and AI generator are provided
           &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. To the fullest extent the law allows, we don&apos;t promise
@@ -350,7 +267,7 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="liability" title="16. Limitation of liability">
+      <LegalSection id="liability" title="14. Limitation of liability">
         <p>To the fullest extent the law allows:</p>
         <ul>
           <li>
@@ -372,7 +289,7 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="termination" title="17. Suspension & termination">
+      <LegalSection id="termination" title="15. Suspension & termination">
         <p>
           You can stop using Wallpaperz and delete your account at any time. We may suspend or close your account, or
           block access to the site, if you break these terms, if required by law, or to protect users or the service.
@@ -381,17 +298,16 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="changes" title="18. Changes to the service and these terms">
+      <LegalSection id="changes" title="16. Changes to the service and these terms">
         <p>
-          We may change or discontinue features, plans or prices. We may also update these terms; the &ldquo;Last
-          updated&rdquo; date above shows the latest version. If a change significantly affects you, for example to
-          paid features, we&apos;ll give reasonable notice on the site or by email. Continuing to use Wallpaperz after a
-          change takes effect means you accept the updated terms. If you don&apos;t, you can cancel and stop using the
+          We may change or discontinue features. We may also update these terms; the &ldquo;Last
+          updated&rdquo; date above shows the latest version. If a change significantly affects you, we&apos;ll give reasonable notice on the site or by email. Continuing to use Wallpaperz after a
+          change takes effect means you accept the updated terms. If you don&apos;t, you can stop using the
           service.
         </p>
       </LegalSection>
 
-      <LegalSection id="law" title="19. Governing law & disputes">
+      <LegalSection id="law" title="17. Governing law & disputes">
         <p>
           These terms are governed by the laws of India, and disputes will be handled by the courts of India. If you
           are a consumer living in the EU, the UK or another country with mandatory consumer protection laws, you
@@ -402,7 +318,7 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="contact" title="20. Contact">
+      <LegalSection id="contact" title="18. Contact">
         <p>
           Questions about these terms? Email <Mail />. We usually reply within 2&ndash;3 business days. More ways to
           reach us are on the <Link href="/contact">contact page</Link>.

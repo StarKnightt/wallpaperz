@@ -58,9 +58,8 @@ export default function PrivacyPage() {
             AI prompts are sent to Stability AI to create your image. We don&apos;t store your prompts or images on our
             servers; we only log that a generation happened, so we can enforce limits.
           </li>
-          <li>Payments are handled by Dodo Payments. We never see or store your card number.</li>
           <li>
-            Free visitors see Google ads, and we use analytics to understand how the site is used. In the EU, EEA, UK
+            The site shows Google ads, and we use analytics to understand how the site is used. In the EU, EEA, UK
             and Switzerland we ask for your consent first.
           </li>
           <li>We don&apos;t sell your personal data for money.</li>
@@ -80,16 +79,14 @@ export default function PrivacyPage() {
           close or refresh the page, unless you download them. Stability AI processes prompts under its own terms and
           privacy policy.
         </p>
-        <h3>Usage and plan records</h3>
+        <h3>Usage records</h3>
         <p>
-          In our database (Cloudflare D1) we store, for each generation, your user ID, the time and which allowance it
-          used (free, Pro or credit). We also store your credit balance, plan and subscription status, renewal date,
-          and payment references from Dodo Payments (customer ID, payment ID, product, amount and any refunds).
+          In our database (Cloudflare D1) we store, for each generation, your user ID and the time.
         </p>
-        <h3>Payment data</h3>
+        <h3>Past orders</h3>
         <p>
-          When you buy, Dodo Payments (our Merchant of Record) collects your name, email, billing address and payment
-          details. We receive order information but <strong>never your full card number</strong>.
+          We no longer sell AI credits or plans. If you bought one before we stopped, we still
+          hold the order reference, product, amount, any refund and any unused credit balance. We never had your card number.
         </p>
         <h3>Device, log and security data</h3>
         <p>
@@ -112,14 +109,13 @@ export default function PrivacyPage() {
         </p>
         <h3>Advertising</h3>
         <p>
-          Free visitors see ads from Google AdSense. Google and its partners may use cookies and similar identifiers to
+          The site shows ads from Google AdSense. Google and its partners may use cookies and similar identifiers to
           show ads, limit how often you see them, measure performance and, where allowed, personalise ads based on your
-          visits to this and other sites. See the <Link href="/cookies">Cookie Policy</Link>. Pro and Lifetime members
-          don&apos;t load the ad script.
+          visits to this and other sites. See the <Link href="/cookies">Cookie Policy</Link>.
         </p>
         <p>
-          Free visitors may also see a sponsor slot provided by SponsorAnySite, which loads a small script from
-          sponsoranysite.com. It sets no cookies, and Pro and Lifetime members don&apos;t load it.
+          You may also see a sponsor slot provided by SponsorAnySite, which loads a small script from
+          sponsoranysite.com. It sets no cookies.
         </p>
         <h3>Things stored in your browser</h3>
         <p>
@@ -142,8 +138,8 @@ export default function PrivacyPage() {
           head={["Purpose", "Data", "Legal basis"]}
           rows={[
             ["Accounts and sign-in", "Account data", "Contract"],
-            ["Generating AI images, enforcing limits, credits and plans", "Prompts, usage and plan records", "Contract"],
-            ["Taking payments, invoices, taxes and refunds", "Payment data, plan records", "Contract; legal obligation"],
+            ["Generating AI images and enforcing limits", "Prompts and usage records", "Contract"],
+            ["Keeping records of past orders", "Past order records", "Legal obligation"],
             ["Keeping the site secure and preventing abuse or fraud", "Log and usage data", "Legitimate interests"],
             ["Answering your emails", "Contact data", "Legitimate interests; contract"],
             ["Analytics (GA4, Clarity)", "Analytics data, cookies", "Consent (EU/EEA/UK/CH); legitimate interests elsewhere"],
@@ -168,7 +164,7 @@ export default function PrivacyPage() {
             ["Clerk", "Sign-in and account management", ext("https://clerk.com/legal/privacy", "clerk.com")],
             [
               "Dodo Payments",
-              "Merchant of Record: checkout, billing, taxes, invoices, refunds",
+              "Handled past orders for AI credits and plans; keeps their invoices",
               ext("https://dodopayments.com/privacy-policy", "dodopayments.com"),
             ],
             ["Stability AI", "Generates AI images from your prompts", ext("https://stability.ai/privacy-policy", "stability.ai")],
@@ -184,7 +180,7 @@ export default function PrivacyPage() {
               ext("https://policies.google.com/technologies/partner-sites", "policies.google.com"),
             ],
             ["Microsoft Clarity", "Analytics, heatmaps and session replay", ext("https://privacy.microsoft.com/privacystatement", "privacy.microsoft.com")],
-            ["SponsorAnySite", "Sponsor slot shown to free visitors", ext("https://sponsoranysite.com", "sponsoranysite.com")],
+            ["SponsorAnySite", "Sponsor slot shown on the site", ext("https://sponsoranysite.com", "sponsoranysite.com")],
             ["Gumroad", "Sells our separate premium wallpaper packs", ext("https://gumroad.com/privacy", "gumroad.com")],
           ]}
         />
@@ -213,14 +209,10 @@ export default function PrivacyPage() {
             time under its own policy.
           </li>
           <li>
-            <strong>Generation logs</strong> (user ID, time, allowance type): 90 days, then deleted automatically.
+            <strong>Generation logs</strong> (user ID and time): 90 days, then deleted automatically.
           </li>
           <li>
-            <strong>Credit balances and plan status:</strong> while your account exists, or until you ask us to erase
-            them. Deleting your account erases them automatically.
-          </li>
-          <li>
-            <strong>Payment and invoice records:</strong> as long as tax and accounting laws require (typically up to 8
+            <strong>Past order records:</strong> as long as tax and accounting laws require (typically up to 8
             years), held by us and by Dodo Payments.
           </li>
           <li>
@@ -268,7 +260,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Categories we collect:</strong> identifiers (email, user ID, IP address), commercial information
-            (purchases and plan), internet activity (pages viewed, interactions), approximate geolocation, and
+            (past orders), internet activity (pages viewed, interactions), approximate geolocation, and
             inferences used for advertising. We don&apos;t collect sensitive personal information for inferring
             characteristics about you.
           </li>
@@ -296,7 +288,6 @@ export default function PrivacyPage() {
             Use a browser that sends a Global Privacy Control (GPC) signal. We treat it as an opt-out and tell Google
             not to personalise ads or use your data for ad personalisation. Blocking third-party cookies also helps.
           </li>
-          <li>Upgrade to Pro or Lifetime, which doesn&apos;t load ads at all.</li>
           <li>
             Or email <Mail /> with &ldquo;Do not sell or share&rdquo; and we&apos;ll help. You can use an authorised
             agent to make a request on your behalf.
@@ -321,7 +312,7 @@ export default function PrivacyPage() {
         <p>
           Wallpaperz is not directed to children under 13, and we don&apos;t knowingly collect personal information from
           them. Users aged 13 to 17 may only browse and download wallpapers with a parent&apos;s or guardian&apos;s
-          permission; accounts, the AI generator and purchases are for adults (see the{" "}
+          permission; accounts and the AI generator are for adults (see the{" "}
           <Link href="/terms#eligibility">Terms</Link>). If you believe a child has given us personal data, email{" "}
           <Mail /> and we&apos;ll delete it.
         </p>
@@ -329,8 +320,8 @@ export default function PrivacyPage() {
 
       <LegalSection id="security" title="12. Security">
         <p>
-          We use HTTPS everywhere, rely on established providers for sign-in and payments so we never handle passwords
-          or card numbers, keep the data we store to a minimum, and restrict access to our systems. No service is
+          We use HTTPS everywhere, rely on an established provider for sign-in so we never handle passwords,
+          keep the data we store to a minimum, and restrict access to our systems. No service is
           perfectly secure, but if a breach affects your data, we&apos;ll notify you and the authorities as the law
           requires.
         </p>
@@ -342,11 +333,9 @@ export default function PrivacyPage() {
           security settings. Or email <Mail /> from your account email and we&apos;ll delete it for you.
         </p>
         <p>
-          Deleting your account removes your Clerk profile (email, name and sign-in data) and ends any remaining
-          credits or plan access. Records in our database are keyed to your user ID rather than your email; when the
-          account is deleted we automatically erase your generation logs, credit balance and plan records and cancel
-          any active subscription. We keep payment records, with your user ID removed, only as long as tax law
-          requires.
+          Deleting your account removes your Clerk profile (email, name and sign-in data). Records in our database are keyed to your user ID rather than your email; when the
+          account is deleted we automatically erase your generation logs and any old credit balance. We keep any past order records, with
+          your user ID removed, only as long as tax law requires.
         </p>
       </LegalSection>
 

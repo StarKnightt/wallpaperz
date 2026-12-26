@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Github, Sparkles, Globe, ExternalLink } from "lucide-react"
+import { Github, Globe, ExternalLink } from "lucide-react"
 
 type GoogleFc = { callbackQueue?: unknown[]; showRevocationMessage?: () => void }
 
@@ -55,11 +55,6 @@ export default function Footer() {
               <li>
                 <Link href="/ai-generate" className="text-muted-foreground hover:text-foreground transition-colors">
                   AI Generate
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Pricing
                 </Link>
               </li>
               <li>
@@ -165,7 +160,6 @@ export default function Footer() {
               </li>
               {[
                 ['/cookies', 'Cookie Policy'],
-                ['/refund-policy', 'Refund Policy'],
                 ['/license', 'Wallpaper License'],
                 ['/ai-transparency', 'AI Transparency'],
                 ['/terms#copyright', 'Copyright / DMCA'],
@@ -224,15 +218,6 @@ export default function Footer() {
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/pricing" 
-                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  Go Pro
                 </Link>
               </li>
             </ul>

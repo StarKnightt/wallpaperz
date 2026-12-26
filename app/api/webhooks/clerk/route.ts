@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getDb } from '@/lib/server/d1'
-import { verifyWebhook } from '@/lib/server/dodo'
+import { verifyWebhook } from '@/lib/server/webhook-signature'
 import { handleClerkEvent, type ClerkEvent } from '@/lib/server/clerk-webhook'
 import { alreadyProcessed, markProcessed } from '@/lib/server/webhook-events'
 
-// Clerk delivers through Svix, which signs with the same Standard Webhooks
-// scheme as Dodo under svix-* header names.
+// Clerk delivers through Svix, which signs with the Standard Webhooks scheme
+// under svix-* header names.
 export async function POST(req: NextRequest) {
   const secret = process.env.CLERK_WEBHOOK_SIGNING_SECRET
   if (!secret) {

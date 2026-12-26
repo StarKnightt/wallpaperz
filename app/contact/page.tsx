@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Mail, Clock, CreditCard, ShieldAlert, Lock } from "lucide-react"
+import { Mail, Clock, Package, ShieldAlert, Lock } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import LegalPage, { CONTACT_EMAIL } from "@/components/legal/LegalPage"
 import { DEFAULT_OG_IMAGE } from "@/lib/seo"
@@ -8,18 +8,18 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Questions, billing and refunds, wallpaper takedowns, privacy requests or partnership ideas: email Wallpaperz at contact@wallpaperz.in.",
+    "Questions, wallpaper takedowns, privacy requests or partnership ideas: email Wallpaperz at contact@wallpaperz.in.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "https://www.wallpaperz.in/contact", title: "Contact Wallpaperz", images: [DEFAULT_OG_IMAGE] },
 }
 
 const topics = [
   {
-    icon: CreditCard,
-    title: "Billing & refunds",
-    text: "Include the email you used at checkout and your Dodo Payments order number.",
-    href: "/refund-policy",
-    link: "Refund Policy",
+    icon: Package,
+    title: "Wallpaper packs",
+    text: "Include the email you used on Gumroad and the name of the pack.",
+    href: "/terms#packs",
+    link: "About packs",
   },
   {
     icon: ShieldAlert,

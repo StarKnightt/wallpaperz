@@ -5,12 +5,11 @@ import { useAdGate } from "@/lib/hooks/useAdGate"
 
 const SPONSOR_SITE_ID = "C74APtwF62OP"
 
-// SponsorAnySite "Under the menu" slot. Same gate as AdSense, so Pro/Lifetime
-// members never get the div or the embed script. The slot stays empty until a
+// SponsorAnySite "Under the menu" slot. Same gate as AdSense. The slot stays empty until a
 // sponsor books it; empty:hidden keeps it at zero height (and drops its margin)
 // until then.
 export default function SponsorSlot() {
-  const { showAds } = useAdGate()
+  const showAds = useAdGate()
   if (!showAds) return null
 
   return (

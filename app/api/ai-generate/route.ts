@@ -48,15 +48,14 @@ export async function POST(req: NextRequest) {
           code: rateLimit.code,
           message: rateLimit.message,
           resetTime: rateLimit.resetTime ? new Date(rateLimit.resetTime).toISOString() : null,
-          entitlements: rateLimit.entitlements,
+          usage: rateLimit.usage,
         },
         { status: 429 }
       );
     }
     const limitHeaders = {
       'X-RateLimit-Limit': String(AI_LIMITS.freePerDay),
-      'X-RateLimit-Remaining': String(rateLimit.entitlements.free.remaining),
-      'X-Generation-Source': rateLimit.source,
+      'X-RateLimit-Remaining': String(rateLimit.usage.remaining),
     }
 
     // 16:9 widescreen dimensions (SDXL supported pair)
@@ -130,8 +129,7 @@ export async function POST(req: NextRequest) {
         success: true,
         image: `data:image/png;base64,${generatedImage}`,
         seed: responseData.artifacts[0]?.seed,
-        source: rateLimit.source,
-        entitlements: rateLimit.entitlements,
+        usage: rateLimit.usage,
       },
       { headers: limitHeaders }
     );

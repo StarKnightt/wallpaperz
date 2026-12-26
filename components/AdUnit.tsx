@@ -10,12 +10,11 @@ interface Props {
   className?: string
 }
 
-// Manual responsive display unit. Same gate as the AdSense script, so Pro/Lifetime
-// members never get the <ins>. Keyed on the pathname: soft navigations keep this
+// Manual responsive display unit. Same gate as the AdSense script. Keyed on the pathname: soft navigations keep this
 // component mounted, and Auto ads never re-scans after one, so each route needs a
 // fresh <ins> and its own push(). Never place one next to a download button.
 export default function AdUnit({ slot, className = "" }: Props) {
-  const { showAds } = useAdGate()
+  const showAds = useAdGate()
   const pathname = usePathname()
   if (!slot || !showAds) return null
   return <AdSlot key={pathname} slot={slot} className={className} />
