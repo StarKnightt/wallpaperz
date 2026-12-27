@@ -117,8 +117,8 @@ export default function Page() {
       <ol>
         <li>
           <strong>Download at or above your screen&apos;s native resolution.</strong> For phones
-          that means a portrait file around 1440 x 2560 or larger; for a 1440p monitor, at least
-          2560 x 1440. The full breakdown is in our{' '}
+          that means a portrait file of 1440 x 3120 or larger (foldables need more); for a 1440p
+          monitor, at least 2560 x 1440. The full breakdown is in our{' '}
           <Link href="/blog/wallpaper-resolution-guide">resolution guide</Link>, and iPhone owners
           can grab exact per-model numbers from the{' '}
           <Link href="/blog/best-wallpaper-size-for-iphone">iPhone wallpaper size guide</Link>.
@@ -188,9 +188,9 @@ export default function Page() {
         AI generation. If the gallery does not have the exact scene in your head, the{' '}
         <Link href="/ai-generate">AI wallpaper generator</Link> will paint it - a prompt like
         &quot;cozy cabin window at dusk, rain, warm lamp light, espresso and ochre tones, soft film
-        grain&quot; lands remarkably close to the 2026 look. Two tips: name the palette explicitly
-        (earth tones, oxblood, warm khaki) or you will get default pumpkin orange, and ask for a
-        calm upper third if it is destined for a lock screen.
+        grain&quot; lands remarkably close to the 2026 look. Name the palette explicitly (earth
+        tones, oxblood, warm khaki) or you will get default pumpkin orange. The images come out
+        wide, at 16:9, so they suit a laptop or desktop rather than a phone.
       </p>
 
       <h2>The quick version</h2>

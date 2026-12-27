@@ -108,10 +108,11 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          <strong>Portrait orientation, at native resolution or above.</strong> Modern phones want
-          a portrait file around 1440 x 2560 or larger. A landscape image cropped by your phone
-          will usually cut the pumpkin in half. Everything in the{' '}
-          <Link href="/category/mobile">mobile category</Link> is already sized 9:16 for phones.
+          <strong>Portrait orientation, at native resolution or above.</strong> A portrait file of
+          1440 x 3120 or larger covers any current phone that does not fold. A landscape image
+          cropped by your phone will usually cut the pumpkin in half. Everything in our{' '}
+          <Link href="/category/mobile">mobile category</Link> is portrait at 1440 x 2560, so the
+          taller phones enlarge it slightly to fill the screen.
         </li>
         <li>
           <strong>Never save a wallpaper out of a chat or social feed.</strong> Messaging apps
@@ -156,9 +157,9 @@ export default function Page() {
         on October 1st is the popular ritual.
       </p>
       <p>
-        <strong>What size do I need for a current iPhone?</strong> Anything 1440 x 2560 or larger
-        in portrait covers every model comfortably, since iOS crops to fit. If you want the exact
-        per-model pixel dimensions, they are all listed in our{' '}
+        <strong>What size do I need for a current iPhone?</strong> iOS crops to fit, so
+        a portrait file of 1440 x 3120 or larger covers every current model except the foldable
+        iPhone Duo. The exact pixel dimensions for each model are in our{' '}
         <Link href="/blog/best-wallpaper-size-for-iphone">iPhone wallpaper size guide</Link>.
       </p>
       <p>
@@ -172,9 +173,9 @@ export default function Page() {
         <strong>Can I make my own?</strong> Yes - Halloween scenes are one of the things AI
         generation does genuinely well, because the ingredients are so describable. Try the{' '}
         <Link href="/ai-generate">AI wallpaper generator</Link> with something like &quot;a single
-        glowing jack-o&apos;-lantern on a wooden porch, moonlight, fog, mostly darkness, portrait
-        orientation&quot;. Specify &quot;calm dark sky in the upper third&quot; and the result is
-        lock-screen-ready out of the gate.
+        glowing jack-o&apos;-lantern on a wooden porch, moonlight, fog, mostly darkness&quot;. It
+        makes wide 16:9 images, so use the result on a laptop or desktop; for your phone, pick a
+        portrait one from the <Link href="/category/mobile">mobile category</Link>.
       </p>
 
       <h2>The quick version</h2>
@@ -182,7 +183,7 @@ export default function Page() {
         <li>Moody beats cute: a dark porch-and-pumpkin scene works from September through November.</li>
         <li>Dark wallpapers save OLED battery and give the clock perfect contrast.</li>
         <li>Keep the upper third calm; preview the iOS depth effect before saving.</li>
-        <li>Portrait files at 1440 x 2560+, downloaded from the source - never from a chat thread.</li>
+        <li>Portrait files, ideally 1440 x 3120 or larger, downloaded from the source - never from a chat thread.</li>
         <li>Set up a second lock screen or a shuffle so the swap back is one tap.</li>
       </ul>
       <p>

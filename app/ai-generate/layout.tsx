@@ -5,9 +5,9 @@ import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 // headings, prompt suggestions and demo gallery are still server-rendered, so
 // the page is indexable; it just needs its own canonical/title.
 export const metadata: Metadata = {
-  title: 'AI Wallpaper Generator - Create Custom 4K Wallpapers Free',
+  title: 'AI Wallpaper Generator - Free Custom Desktop Wallpapers',
   description:
-    'Describe the wallpaper you want and generate a custom HD or 4K wallpaper with AI in seconds. Free to use with a Wallpaperz account.',
+    'Describe the wallpaper you want and AI makes a custom 16:9 desktop wallpaper (1344 x 768) in seconds. Free to use with a Wallpaperz account.',
   alternates: { canonical: '/ai-generate' },
   openGraph: {
     url: 'https://www.wallpaperz.in/ai-generate',

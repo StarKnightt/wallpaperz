@@ -16,11 +16,11 @@ export default function Page() {
 
       <h2>1. The image is smaller than your screen</h2>
       <p>
-        The most common cause by far. Modern phone screens are 1080 to 1320 pixels wide and very tall;
+        The most common cause by far. Most modern phone screens are 1080 to 1440 pixels wide and very tall;
         an 800px-wide image has to be stretched over a million extra pixels, and stretching invents
         detail that is not there - that is the blur. Check the image dimensions in your gallery app&apos;s
         info panel: a portrait wallpaper should be <strong>at least 1080 x 2340</strong>, ideally
-        1440 x 2560 or more. Exact per-model numbers live in our{' '}
+        1440 x 3120 or more. Exact per-model numbers live in our{' '}
         <Link href="/blog/best-wallpaper-size-for-iphone">iPhone size guide</Link>, and the same logic
         applies to Android.
       </p>

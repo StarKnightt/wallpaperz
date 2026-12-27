@@ -23,7 +23,7 @@ function body(): string {
     '## Core pages',
     '',
     link('Home', '/', 'Browse and search the full wallpaper library, newest first.'),
-    link('AI wallpaper generator', '/ai-generate', 'Describe a wallpaper and generate a custom HD or 4K image with AI.'),
+    link('AI wallpaper generator', '/ai-generate', 'Describe a wallpaper and generate a custom 16:9 desktop image (1344 x 768) with AI.'),
     link('Laptop wallpapers', '/laptop-wallpapers', 'Landscape 4K and QHD wallpapers for laptops and PCs.'),
     link('Devices', '/devices', 'Exact screen resolutions for popular phones, tablets, laptops and monitors, with wallpapers cropped to fit.'),
     link('Wallpaper packs', '/packs', 'Curated packs in one download: portrait designs sized for phones and tablets, landscape designs for tablets and desktops.'),
